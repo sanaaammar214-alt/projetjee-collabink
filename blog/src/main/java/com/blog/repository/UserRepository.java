@@ -13,4 +13,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     
     @Query("SELECT u FROM User u LEFT JOIN FETCH u.likes l LEFT JOIN FETCH l.article a LEFT JOIN FETCH a.categorie WHERE u.email = :email")
     Optional<User> findByEmailWithLikes(String email);
+    
+    @Query("SELECT COUNT(a) FROM Article a WHERE a.auteur.id = :userId")
+    Long countArticlesByUserId(Long userId);
 }

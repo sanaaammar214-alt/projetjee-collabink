@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CollabInk – Diagrammes UML</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Playfair+Display:wght@700&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --accent4: #d2a8ff;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --class-bg: #1c2128;
+    --class-header: #21262d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+  }
+  header {
+    padding: 2rem 3rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+  header span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  nav {
+    display: flex;
+    gap: 0;
+    padding: 0 3rem;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  nav button {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.9rem 1.4rem;
+    white-space: nowrap;
+    transition: all 0.15s;
+    letter-spacing: 0.3px;
+  }
+  nav button:hover { color: var(--text); }
+  nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab { display: none; padding: 2.5rem 3rem; }
+  .tab.active { display: block; }
+  .tab-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .diagram-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    overflow-x: auto;
+  }
+  svg text { font-family: 'IBM Plex Mono', monospace; }
+
+  /* Legend */
+  .legend {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .legend-line {
+    width: 28px;
+    height: 2px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>CollabInk</h1>
+  <span>Diagrammes UML · Spring Boot MVC</span>
+</header>
+<nav>
+  <button class="active" onclick="show('classes', this)">📐 Diagramme de Classes</button>
+  <button onclick="show('usecase', this)">👤 Cas d'Utilisation</button>
+  <button onclick="show('sequence', this)">🔄 Diagramme de Séquence</button>
+  <button onclick="show('composants', this)">🏗 Architecture</button>
+</nav>
+
+<!-- ═══════════════════ TAB 1 – CLASSES ═══════════════════ -->
+<div id="tab-classes" class="tab active">
+  <div class="tab-title">Diagramme de Classes — Couche Modèle (JPA Entities)</div>
+  <div class="diagram-wrap">
+<svg viewBox="0 0 1100 780" xmlns="http://www.w3.org/2000/svg" width="100%" style="min-width:860px">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#8b949e"/>
+    </marker>
+    <marker id="diamond" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+      <polygon points="5,0 10,5 5,10 0,5" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+    </marker>
+    <marker id="arr-acc" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#58a6ff"/>
+    </marker>
+  </defs>
+
+  <!-- ── USER ── -->
+  <rect x="10" y="60" width="200" height="240" rx="5" fill="#1c2128" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="10" y="60" width="200" height="28" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
+  <text x="110" y="79" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="bold">«entity» User</text>
+  <line x1="10" y1="88" x2="210" y2="88" stroke="#30363d"/>
+  <text x="20" y="106" fill="#e6edf3" font-size="10">– id : Long</text>
+  <text x="20" y="121" fill="#e6edf3" font-size="10">– nom : String</text>
+  <text x="20" y="136" fill="#e6edf3" font-size="10">– email : String [unique]</text>
+  <text x="20" y="151" fill="#e6edf3" font-size="10">– password : String</text>
+  <text x="20" y="166" fill="#e6edf3" font-size="10">– role : Role</text>
+  <text x="20" y="181" fill="#e6edf3" font-size="10">– conditionsAcceptees : boolean</text>
+  <text x="20" y="196" fill="#e6edf3" font-size="10">– dateInscription : LocalDateTime</text>
+  <line x1="10" y1="205" x2="210" y2="205" stroke="#30363d" stroke-dasharray="4"/>
+  <text x="20" y="221" fill="#8b949e" font-size="9">+ getArticles() : Set&lt;Article&gt;</text>
+  <text x="20" y="236" fill="#8b949e" font-size="9">+ getCommentaires() : Set&lt;Commentaire&gt;</text>
+  <text x="20" y="251" fill="#8b949e" font-size="9">+ getLikes() : Set&lt;Like&gt;</text>
+  <text x="20" y="267" fill="#8b949e" font-size="9">+ getRole() : Role</text>
+  <text x="20" y="282" fill="#8b949e" font-size="9">+ setRole(Role) : void</text>
+
+  <!-- ── Role enum ── -->
+  <rect x="10" y="340" width="170" height="75" rx="5" fill="#1c2128" stroke="#3fb950" stroke-width="1.5"/>
+  <rect x="10" y="340" width="170" height="28" rx="5" fill="#1a2e1a" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="95" y="359" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="bold">«enumeration» Role</text>
+  <line x1="10" y1="368" x2="180" y2="368" stroke="#3fb950" stroke-width="0.8"/>
+  <text x="20" y="385" fill="#e6edf3" font-size="10">ADMIN</text>
+  <text x="20" y="400" fill="#e6edf3" font-size="10">AUTEUR</text>
+  <text x="20" y="415" fill="#e6edf3" font-size="10">LECTEUR</text>
+
+  <!-- ── ArticleStatut enum ── -->
+  <rect x="430" y="10" width="190" height="68" rx="5" fill="#1c2128" stroke="#3fb950" stroke-width="1.5"/>
+  <rect x="430" y="10" width="190" height="28" rx="5" fill="#1a2e1a" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="525" y="29" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="bold">«enumeration» ArticleStatut</text>
+  <line x1="430" y1="38" x2="620" y2="38" stroke="#3fb950" stroke-width="0.8"/>
+  <text x="440" y="55" fill="#e6edf3" font-size="10">BROUILLON</text>
+  <text x="440" y="70" fill="#e6edf3" font-size="10">PUBLIE</text>
+
+  <!-- ── ARTICLE ── -->
+  <rect x="340" y="100" width="230" height="285" rx="5" fill="#1c2128" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="340" y="100" width="230" height="28" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
+  <text x="455" y="119" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="bold">«entity» Article</text>
+  <line x1="340" y1="128" x2="570" y2="128" stroke="#30363d"/>
+  <text x="350" y="146" fill="#e6edf3" font-size="10">– id : Long</text>
+  <text x="350" y="161" fill="#e6edf3" font-size="10">– titre : String [5..100]</text>
+  <text x="350" y="176" fill="#e6edf3" font-size="10">– contenu : TEXT [min 50]</text>
+  <text x="350" y="191" fill="#e6edf3" font-size="10">– image : String</text>
+  <text x="350" y="206" fill="#e6edf3" font-size="10">– statut : ArticleStatut</text>
+  <text x="350" y="221" fill="#e6edf3" font-size="10">– slug : String [unique]</text>
+  <text x="350" y="236" fill="#e6edf3" font-size="10">– datePublication : LocalDateTime</text>
+  <text x="350" y="251" fill="#e6edf3" font-size="10">– raisonSuppression : TEXT</text>
+  <text x="350" y="266" fill="#e6edf3" font-size="10">– auteur : User  [FK]</text>
+  <text x="350" y="281" fill="#e6edf3" font-size="10">– categorie : Categorie  [FK]</text>
+  <line x1="340" y1="291" x2="570" y2="291" stroke="#30363d" stroke-dasharray="4"/>
+  <text x="350" y="308" fill="#8b949e" font-size="9">+ getCommentaires() : Set&lt;Commentaire&gt;</text>
+  <text x="350" y="323" fill="#8b949e" font-size="9">+ getLikes() : Set&lt;Like&gt;</text>
+  <text x="350" y="338" fill="#8b949e" font-size="9">+ setStatut(ArticleStatut) : void</text>
+  <text x="350" y="353" fill="#8b949e" font-size="9">+ setCategorie(Categorie) : void</text>
+  <text x="350" y="368" fill="#8b949e" font-size="9">+ setAuteur(User) : void</text>
+
+  <!-- ── CATEGORIE ── -->
+  <rect x="700" y="100" width="195" height="125" rx="5" fill="#1c2128" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="700" y="100" width="195" height="28" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
+  <text x="797" y="119" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="bold">«entity» Categorie</text>
+  <line x1="700" y1="128" x2="895" y2="128" stroke="#30363d"/>
+  <text x="710" y="146" fill="#e6edf3" font-size="10">– id : Long</text>
+  <text x="710" y="161" fill="#e6edf3" font-size="10">– nom : String [unique]</text>
+  <line x1="700" y1="170" x2="895" y2="170" stroke="#30363d" stroke-dasharray="4"/>
+  <text x="710" y="188" fill="#8b949e" font-size="9">+ getArticles() : Set&lt;Article&gt;</text>
+  <text x="710" y="203" fill="#8b949e" font-size="9">+ setNom(String) : void</text>
+  <text x="710" y="218" fill="#8b949e" font-size="9">+ getNom() : String</text>
+
+  <!-- ── COMMENTAIRE ── -->
+  <rect x="340" y="440" width="235" height="245" rx="5" fill="#1c2128" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="340" y="440" width="235" height="28" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
+  <text x="457" y="459" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="bold">«entity» Commentaire</text>
+  <line x1="340" y1="468" x2="575" y2="468" stroke="#30363d"/>
+  <text x="350" y="486" fill="#e6edf3" font-size="10">– id : Long</text>
+  <text x="350" y="501" fill="#e6edf3" font-size="10">– contenu : TEXT</text>
+  <text x="350" y="516" fill="#e6edf3" font-size="10">– dateCommentaire : LocalDateTime</text>
+  <text x="350" y="531" fill="#e6edf3" font-size="10">– article : Article  [FK]</text>
+  <text x="350" y="546" fill="#e6edf3" font-size="10">– user : User  [FK]</text>
+  <text x="350" y="561" fill="#e6edf3" font-size="10">– parent : Commentaire  [FK, nullable]</text>
+  <line x1="340" y1="572" x2="575" y2="572" stroke="#30363d" stroke-dasharray="4"/>
+  <text x="350" y="590" fill="#8b949e" font-size="9">+ getReponses() : List&lt;Commentaire&gt;</text>
+  <text x="350" y="605" fill="#8b949e" font-size="9">+ getLikes() : Set&lt;LikeCommentaire&gt;</text>
+  <text x="350" y="620" fill="#8b949e" font-size="9">+ setParent(Commentaire) : void</text>
+  <text x="350" y="635" fill="#8b949e" font-size="9">+ getUser() : User</text>
+  <text x="350" y="650" fill="#8b949e" font-size="9">+ getArticle() : Article</text>
+  <text x="350" y="667" fill="#8b949e" font-size="9">+ setContenu(String) : void</text>
+
+  <!-- ── LIKE ── -->
+  <rect x="30" y="460" width="185" height="115" rx="5" fill="#1c2128" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="30" y="460" width="185" height="28" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
+  <text x="122" y="479" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="bold">«entity» Like</text>
+  <text x="38" y="494" fill="#8b949e" font-size="8">«table: likes, UC(user_id, article_id)»</text>
+  <line x1="30" y1="498" x2="215" y2="498" stroke="#30363d"/>
+  <text x="40" y="515" fill="#e6edf3" font-size="10">– id : Long</text>
+  <text x="40" y="530" fill="#e6edf3" font-size="10">– article : Article  [FK]</text>
+  <text x="40" y="545" fill="#e6edf3" font-size="10">– user : User  [FK]</text>
+  <line x1="30" y1="555" x2="215" y2="555" stroke="#30363d" stroke-dasharray="4"/>
+  <text x="40" y="570" fill="#8b949e" font-size="9">+ getArticle() : Article</text>
+
+  <!-- ── LIKE COMMENTAIRE ── -->
+  <rect x="650" y="460" width="220" height="130" rx="5" fill="#1c2128" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="650" y="460" width="220" height="28" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
+  <text x="760" y="479" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="bold">«entity» LikeCommentaire</text>
+  <text x="658" y="494" fill="#8b949e" font-size="8">«table: comment_likes, UC(user_id, comment_id)»</text>
+  <line x1="650" y1="498" x2="870" y2="498" stroke="#30363d"/>
+  <text x="660" y="515" fill="#e6edf3" font-size="10">– id : Long</text>
+  <text x="660" y="530" fill="#e6edf3" font-size="10">– commentaire : Commentaire  [FK]</text>
+  <text x="660" y="545" fill="#e6edf3" font-size="10">– user : User  [FK]</text>
+  <line x1="650" y1="555" x2="870" y2="555" stroke="#30363d" stroke-dasharray="4"/>
+  <text x="660" y="572" fill="#8b949e" font-size="9">+ getCommentaire() : Commentaire</text>
+  <text x="660" y="587" fill="#8b949e" font-size="9">+ getUser() : User</text>
+
+  <!-- RELATIONS -->
+
+  <!-- User --> <!-- Role -->
+  <line x1="110" y1="300" x2="110" y2="340" stroke="#3fb950" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="115" y="325" fill="#3fb950" font-size="9">use</text>
+
+  <!-- Article --> <!-- ArticleStatut -->
+  <line x1="455" y1="100" x2="455" y2="78" stroke="#3fb950" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="460" y="95" fill="#3fb950" font-size="9">use</text>
+
+  <!-- User --> <!-- Article (1 to *) -->
+  <line x1="210" y1="175" x2="340" y2="215" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="220" y="192" fill="#8b949e" font-size="9">1</text>
+  <text x="318" y="210" fill="#8b949e" font-size="9">0..*</text>
+  <text x="242" y="194" fill="#d2a8ff" font-size="8">auteur</text>
+
+  <!-- Categorie --> <!-- Article -->
+  <line x1="700" y1="163" x2="570" y2="220" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="688" y="175" fill="#8b949e" font-size="9">1</text>
+  <text x="578" y="215" fill="#8b949e" font-size="9">0..*</text>
+
+  <!-- Article --> <!-- Commentaire (1 to *) -->
+  <line x1="455" y1="385" x2="455" y2="440" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="462" y="420" fill="#8b949e" font-size="9">0..*</text>
+  <text x="462" y="400" fill="#8b949e" font-size="9">1</text>
+
+  <!-- Article --> <!-- Like -->
+  <line x1="340" y1="330" x2="215" y2="510" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="275" y="430" fill="#8b949e" font-size="9">0..*</text>
+
+  <!-- User --> <!-- Like -->
+  <line x1="110" y1="300" x2="110" y2="460" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="115" y="430" fill="#8b949e" font-size="9">0..*</text>
+
+  <!-- User --> <!-- Commentaire -->
+  <line x1="210" y1="230" x2="340" y2="520" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="240" y="390" fill="#8b949e" font-size="8">0..*</text>
+
+  <!-- Commentaire --> <!-- LikeCommentaire -->
+  <line x1="575" y1="560" x2="650" y2="530" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="605" y="550" fill="#8b949e" font-size="9">0..*</text>
+
+  <!-- Commentaire self-reference -->
+  <path d="M 575 520 Q 630 480 575 480 Q 630 440 575 500" fill="none" stroke="#f78166" stroke-width="1.5" stroke-dasharray="5,2"/>
+  <text x="635" y="500" fill="#f78166" font-size="8">reponses</text>
+  <text x="635" y="513" fill="#f78166" font-size="8">(self-ref)</text>
+</svg>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-line" style="background:#8b949e"></div> Association / FK</div>
+    <div class="legend-item"><div class="legend-line" style="background:#3fb950; height:1px; border-top:2px dashed #3fb950"></div> Usage enum</div>
+    <div class="legend-item"><div class="legend-line" style="background:#f78166; height:1px; border-top:2px dashed #f78166"></div> Auto-référence</div>
+  </div>
+  
+  <!-- Paragraphe explicatif -->
+  <div style="background:#161b22; border-left:4px solid #58a6ff; padding:1rem 1.5rem; margin-top:1.5rem; border-radius:6px;">
+    <h3 style="color:#58a6ff; font-size:1rem; margin-bottom:0.8rem; font-family:'IBM Plex Mono',monospace;">Ce que ce diagramme illustre</h3>
+    <div style="color:#e6edf3; font-size:0.9rem; line-height:1.6;">
+      <p style="margin-bottom:0.5rem;"><strong style="color:#58a6ff;">Modèle de données complet</strong> : Les 6 entités JPA (User, Article, Commentaire, Like, LikeCommentaire, Categorie) forment le cœur du blog avec leurs relations bidirectionnelles.</p>
+      <p style="margin-bottom:0.5rem;"><strong style="color:#58a6ff;">Relations clés</strong> : User→Article (auteur), Article→Commentaire (cascade), Commentaire→Commentaire (auto-référence pour réponses imbriquées), Like et LikeCommentaire avec contraintes uniques pour éviter les doublons.</p>
+      <p style="margin-bottom:0.5rem;"><strong style="color:#58a6ff;">Énumérations métier</strong> : Role (ADMIN, AUTEUR, LECTEUR) pour la gestion des permissions, ArticleStatut (PUBLIE, BROUILLON) pour le workflow de publication.</p>
+      <p style="margin-bottom:0;"><strong style="color:#58a6ff;">Choix techniques</strong> : Lombok (@Getter, @Setter, @NoArgsConstructor) pour alléger le code, @CreationTimestamp pour les dates automatiques, @UniqueConstraint pour l'intégrité des likes.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ TAB 2 – USE CASE ═══════════════════ -->
+<div id="tab-usecase" class="tab">
+  <div class="tab-title">Diagramme de Cas d'Utilisation — Acteurs &amp; Fonctionnalités</div>
+  <div class="diagram-wrap">
+<svg viewBox="0 0 1050 700" xmlns="http://www.w3.org/2000/svg" width="100%" style="min-width:800px">
+  <defs>
+    <marker id="uca" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0,9 3,0 6" fill="#8b949e"/>
+    </marker>
+    <marker id="extend" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0,9 3,0 6" fill="#f78166"/>
+    </marker>
+    <marker id="include" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0,9 3,0 6" fill="#58a6ff"/>
+    </marker>
+    <!-- Marqueurs pour généralisation UML (flèche triangulaire creuse) -->
+    <marker id="generalization-lecteur" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+      <polygon points="0,5 5,0 10,5 5,10" fill="white" stroke="#3fb950" stroke-width="1"/>
+    </marker>
+    <marker id="generalization-auteur" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+      <polygon points="0,5 5,0 10,5 5,10" fill="white" stroke="#58a6ff" stroke-width="1"/>
+    </marker>
+    <marker id="generalization-admin" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+      <polygon points="0,5 5,0 10,5 5,10" fill="white" stroke="#f78166" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <!-- System boundary -->
+  <rect x="140" y="30" width="770" height="640" rx="8" fill="none" stroke="#30363d" stroke-width="2" stroke-dasharray="8,4"/>
+  <text x="525" y="22" text-anchor="middle" fill="#8b949e" font-size="11" font-family="'IBM Plex Mono', monospace">Système CollabInk (Spring Boot MVC)</text>
+
+  <!-- UC helper macro via ellipses -->
+  <!-- Row 1: public -->
+  <ellipse cx="290" cy="90" rx="90" ry="20" fill="#21262d" stroke="#30363d"/>
+  <text x="290" y="95" text-anchor="middle" fill="#e6edf3" font-size="10">Consulter la page d'accueil</text>
+
+  <ellipse cx="525" cy="90" rx="80" ry="20" fill="#21262d" stroke="#30363d"/>
+  <text x="525" y="95" text-anchor="middle" fill="#e6edf3" font-size="10">Parcourir les articles</text>
+
+  <ellipse cx="760" cy="90" rx="75" ry="20" fill="#21262d" stroke="#30363d"/>
+  <text x="760" y="95" text-anchor="middle" fill="#e6edf3" font-size="10">Lire un article</text>
+
+  <!-- Row 2: auth -->
+  <ellipse cx="290" cy="160" rx="80" ry="20" fill="#21262d" stroke="#30363d"/>
+  <text x="290" y="165" text-anchor="middle" fill="#e6edf3" font-size="10">S'inscrire</text>
+
+  <ellipse cx="525" cy="160" rx="80" ry="20" fill="#21262d" stroke="#30363d"/>
+  <text x="525" y="165" text-anchor="middle" fill="#e6edf3" font-size="10">Se connecter</text>
+
+  <!-- Row 3: lecteur -->
+  <ellipse cx="290" cy="240" rx="90" ry="20" fill="#1a2320" stroke="#3fb950"/>
+  <text x="290" y="245" text-anchor="middle" fill="#e6edf3" font-size="10">Commenter un article</text>
+
+  <ellipse cx="525" cy="240" rx="80" ry="20" fill="#1a2320" stroke="#3fb950"/>
+  <text x="525" y="245" text-anchor="middle" fill="#e6edf3" font-size="10">Liker un article</text>
+
+  <ellipse cx="760" cy="240" rx="90" ry="20" fill="#1a2320" stroke="#3fb950"/>
+  <text x="760" y="245" text-anchor="middle" fill="#e6edf3" font-size="10">Liker un commentaire</text>
+
+  <ellipse cx="290" cy="310" rx="90" ry="20" fill="#1a2320" stroke="#3fb950"/>
+  <text x="290" y="315" text-anchor="middle" fill="#e6edf3" font-size="10">Répondre à un commentaire</text>
+
+  <ellipse cx="525" cy="310" rx="90" ry="20" fill="#1a2320" stroke="#3fb950"/>
+  <text x="525" y="315" text-anchor="middle" fill="#e6edf3" font-size="10">Devenir auteur</text>
+
+  <!-- Row 4: auteur -->
+  <ellipse cx="290" cy="400" rx="90" ry="20" fill="#1a1e2e" stroke="#58a6ff"/>
+  <text x="290" y="405" text-anchor="middle" fill="#e6edf3" font-size="10">Créer un article</text>
+
+  <ellipse cx="525" cy="400" rx="90" ry="20" fill="#1a1e2e" stroke="#58a6ff"/>
+  <text x="525" y="405" text-anchor="middle" fill="#e6edf3" font-size="10">Modifier son article</text>
+
+  <ellipse cx="760" cy="400" rx="90" ry="20" fill="#1a1e2e" stroke="#58a6ff"/>
+  <text x="760" y="405" text-anchor="middle" fill="#e6edf3" font-size="10">Supprimer son article</text>
+
+  <ellipse cx="420" cy="470" rx="90" ry="20" fill="#1a1e2e" stroke="#58a6ff"/>
+  <text x="420" y="475" text-anchor="middle" fill="#e6edf3" font-size="10">Uploader une image</text>
+
+  <ellipse cx="660" cy="470" rx="90" ry="20" fill="#1a1e2e" stroke="#58a6ff"/>
+  <text x="660" y="475" text-anchor="middle" fill="#e6edf3" font-size="10">Gérer brouillons</text>
+
+  <!-- Row 5: admin -->
+  <ellipse cx="290" cy="560" rx="95" ry="20" fill="#2a1e1e" stroke="#f78166"/>
+  <text x="290" y="565" text-anchor="middle" fill="#e6edf3" font-size="10">Gérer les utilisateurs</text>
+
+  <ellipse cx="525" cy="560" rx="95" ry="20" fill="#2a1e1e" stroke="#f78166"/>
+  <text x="525" y="565" text-anchor="middle" fill="#e6edf3" font-size="10">Gérer les catégories</text>
+
+  <ellipse cx="760" cy="560" rx="95" ry="20" fill="#2a1e1e" stroke="#f78166"/>
+  <text x="760" y="565" text-anchor="middle" fill="#e6edf3" font-size="10">Supprimer tout article</text>
+
+  <ellipse cx="420" cy="630" rx="90" ry="20" fill="#2a1e1e" stroke="#f78166"/>
+  <text x="420" y="635" text-anchor="middle" fill="#e6edf3" font-size="10">Changer rôle utilisateur</text>
+
+  <ellipse cx="660" cy="630" rx="90" ry="20" fill="#2a1e1e" stroke="#f78166"/>
+  <text x="660" y="635" text-anchor="middle" fill="#e6edf3" font-size="10">Dashboard admin</text>
+
+  <!-- ACTORS -->
+  <!-- Visiteur -->
+  <circle cx="55" cy="90" r="14" fill="none" stroke="#8b949e" stroke-width="2"/>
+  <line x1="55" y1="104" x2="55" y2="140" stroke="#8b949e" stroke-width="2"/>
+  <line x1="35" y1="118" x2="75" y2="118" stroke="#8b949e" stroke-width="2"/>
+  <line x1="55" y1="140" x2="38" y2="160" stroke="#8b949e" stroke-width="2"/>
+  <line x1="55" y1="140" x2="72" y2="160" stroke="#8b949e" stroke-width="2"/>
+  <text x="55" y="175" text-anchor="middle" fill="#8b949e" font-size="10">Visiteur</text>
+
+  <!-- Lecteur -->
+  <circle cx="55" cy="270" r="14" fill="none" stroke="#3fb950" stroke-width="2"/>
+  <line x1="55" y1="284" x2="55" y2="320" stroke="#3fb950" stroke-width="2"/>
+  <line x1="35" y1="298" x2="75" y2="298" stroke="#3fb950" stroke-width="2"/>
+  <line x1="55" y1="320" x2="38" y2="340" stroke="#3fb950" stroke-width="2"/>
+  <line x1="55" y1="320" x2="72" y2="340" stroke="#3fb950" stroke-width="2"/>
+  <text x="55" y="355" text-anchor="middle" fill="#3fb950" font-size="10">Lecteur</text>
+
+  <!-- Auteur -->
+  <circle cx="55" cy="430" r="14" fill="none" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="55" y1="444" x2="55" y2="480" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="35" y1="458" x2="75" y2="458" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="55" y1="480" x2="38" y2="500" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="55" y1="480" x2="72" y2="500" stroke="#58a6ff" stroke-width="2"/>
+  <text x="55" y="515" text-anchor="middle" fill="#58a6ff" font-size="10">Auteur</text>
+
+  <!-- Admin -->
+  <circle cx="55" cy="590" r="14" fill="none" stroke="#f78166" stroke-width="2"/>
+  <line x1="55" y1="604" x2="55" y2="640" stroke="#f78166" stroke-width="2"/>
+  <line x1="35" y1="618" x2="75" y2="618" stroke="#f78166" stroke-width="2"/>
+  <line x1="55" y1="640" x2="38" y2="660" stroke="#f78166" stroke-width="2"/>
+  <line x1="55" y1="640" x2="72" y2="660" stroke="#f78166" stroke-width="2"/>
+  <text x="55" y="675" text-anchor="middle" fill="#f78166" font-size="10">Admin</text>
+
+  <!-- Note sur la gestion des rôles -->
+  <rect x="85" y="340" width="150" height="45" rx="3" fill="#1a2320" stroke="#8b949e" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="90" y="355" fill="#8b949e" font-size="7" font-family="'IBM Plex Mono',monospace">Note: Gestion des rôles</text>
+  <text x="90" y="367" fill="#e6edf3" font-size="7">Droits gérés par</text>
+  <text x="90" y="377" fill="#e6edf3" font-size="7">vérification dans services</text>
+
+  <!-- Flèches de généralisation UML entre acteurs -->
+  <!-- Lecteur hérite de Visiteur -->
+  <line x1="55" y1="256" x2="55" y2="175" stroke="#3fb950" stroke-width="1.5" marker-end="url(#generalization-lecteur)"/>
+  
+  <!-- Auteur hérite de Lecteur -->
+  <line x1="55" y1="416" x2="55" y2="355" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#generalization-auteur)"/>
+  
+  <!-- Admin hérite de Auteur -->
+  <line x1="55" y1="576" x2="55" y2="515" stroke="#f78166" stroke-width="1.5" marker-end="url(#generalization-admin)"/>
+
+  <!-- Association lines: Visiteur (base) -->
+  <line x1="69" y1="90" x2="200" y2="90" stroke="#8b949e" stroke-width="1.2"/>
+  <line x1="69" y1="95" x2="445" y2="90" stroke="#8b949e" stroke-width="1.2"/>
+  <line x1="69" y1="100" x2="685" y2="90" stroke="#8b949e" stroke-width="1.2"/>
+  <line x1="69" y1="105" x2="445" y2="160" stroke="#8b949e" stroke-width="1.2"/>
+  <line x1="69" y1="108" x2="200" y2="160" stroke="#8b949e" stroke-width="1.2"/>
+
+  <!-- Lecteur (hérite Visiteur + actions propres) -->
+  <line x1="69" y1="270" x2="200" y2="240" stroke="#3fb950" stroke-width="1.2"/>
+  <line x1="69" y1="275" x2="445" y2="240" stroke="#3fb950" stroke-width="1.2"/>
+  <line x1="69" y1="280" x2="670" y2="240" stroke="#3fb950" stroke-width="1.2"/>
+  <line x1="69" y1="285" x2="200" y2="310" stroke="#3fb950" stroke-width="1.2"/>
+  <line x1="69" y1="290" x2="435" y2="310" stroke="#3fb950" stroke-width="1.2"/>
+  <line x1="69" y1="295" x2="525" y2="310" stroke="#3fb950" stroke-width="1.2"/>
+
+  <!-- Auteur (hérite Lecteur + actions propres) -->
+  <line x1="69" y1="430" x2="200" y2="400" stroke="#58a6ff" stroke-width="1.2"/>
+  <line x1="69" y1="435" x2="435" y2="400" stroke="#58a6ff" stroke-width="1.2"/>
+  <line x1="69" y1="440" x2="670" y2="400" stroke="#58a6ff" stroke-width="1.2"/>
+  <line x1="69" y1="445" x2="330" y2="470" stroke="#58a6ff" stroke-width="1.2"/>
+  <line x1="69" y1="450" x2="570" y2="470" stroke="#58a6ff" stroke-width="1.2"/>
+
+  <!-- Admin (hérite Auteur + actions propres) -->
+  <line x1="69" y1="590" x2="195" y2="560" stroke="#f78166" stroke-width="1.2"/>
+  <line x1="69" y1="595" x2="430" y2="560" stroke="#f78166" stroke-width="1.2"/>
+  <line x1="69" y1="600" x2="665" y2="560" stroke="#f78166" stroke-width="1.2"/>
+  <line x1="69" y1="605" x2="330" y2="630" stroke="#f78166" stroke-width="1.2"/>
+  <line x1="69" y1="610" x2="570" y2="630" stroke="#f78166" stroke-width="1.2"/>
+
+  <!-- include: créer article includes uploader image -->
+  <line x1="290" y1="420" x2="400" y2="456" stroke="#58a6ff" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#include)"/>
+  <text x="318" y="445" fill="#58a6ff" font-size="8">«include»</text>
+
+  <!-- extend: devenir auteur extends accepter conditions -->
+  <line x1="525" y1="330" x2="525" y2="380" stroke="#f78166" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#extend)"/>
+  <text x="535" y="360" fill="#f78166" font-size="8">«extend»</text>
+  <text x="535" y="372" fill="#8b949e" font-size="8">conditions</text>
+</svg>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div style="width:20px;height:20px;border-radius:50%;border:2px solid #8b949e;"></div> Visiteur — accès public</div>
+    <div class="legend-item"><div style="width:20px;height:20px;border-radius:50%;border:2px solid #3fb950;"></div> Lecteur — authentifié (hérite Visiteur)</div>
+    <div class="legend-item"><div style="width:20px;height:20px;border-radius:50%;border:2px solid #58a6ff;"></div> Auteur — rôle AUTEUR (hérite Lecteur)</div>
+    <div class="legend-item"><div style="width:20px;height:20px;border-radius:50%;border:2px solid #f78166;"></div> Admin — rôle ADMIN (hérite Auteur)</div>
+    <div class="legend-item"><div class="legend-line" style="background:#8b949e"></div> Association acteur → cas d'utilisation</div>
+    <div class="legend-item"><div class="legend-line" style="background:#3fb950;height:1px;border-top:2px solid #3fb950"></div> Généralisation UML (héritage des droits)</div>
+    <div class="legend-item"><div style="width:20px;height:20px;border:1px dashed #8b949e;background:#1a2320;"></div> Note: Gestion des droits par rôle dans le code</div>
+  </div>
+  
+  <!-- Paragraphe explicatif -->
+  <div style="background:#161b22; border-left:4px solid #3fb950; padding:1rem 1.5rem; margin-top:1.5rem; border-radius:6px;">
+    <h3 style="color:#3fb950; font-size:1rem; margin-bottom:0.8rem; font-family:'IBM Plex Mono',monospace;">Ce que ce diagramme illustre</h3>
+    <div style="color:#e6edf3; font-size:0.9rem; line-height:1.6;">
+      <p style="margin-bottom:0.5rem;"><strong style="color:#3fb950;">Périmètre fonctionnel</strong> : Les 4 acteurs (Visiteur, Lecteur, Auteur, Admin) couvrent tous les cas d'utilisation du blog, de la navigation publique à l'administration complète.</p>
+      <p style="margin-bottom:0.5rem;"><strong style="color:#3fb950;">Héritage fonctionnel</strong> : Admin ⊃ Auteur ⊃ Lecteur ⊃ Visiteur, implémenté via les méthodes peutEditer() et peutSupprimer() dans les services, garantissant qu'un Admin a tous les droits d'un Auteur.</p>
+      <p style="margin-bottom:0.5rem;"><strong style="color:#3fb950;">Relations UML</strong> : «include» entre "Créer un article" et "Uploader une image" (composition obligatoire), «extend» entre "Devenir auteur" et l'acceptation des conditions (extension optionnelle).</p>
+      <p style="margin-bottom:0;"><strong style="color:#3fb950;">Sécurité par rôles</strong> : Spring Security protège les routes (/admin/** réservé ADMIN, /articles/new réservé AUTEUR+) avec vérification de rôle dans les contrôleurs et services.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ TAB 3 – SEQUENCE ═══════════════════ -->
+<div id="tab-sequence" class="tab">
+  <div class="tab-title">Diagramme de Séquence — Publier un Article (flux complet)</div>
+  <div class="diagram-wrap">
+<svg viewBox="0 0 1050 640" xmlns="http://www.w3.org/2000/svg" width="100%" style="min-width:800px">
+  <defs>
+    <marker id="seq-arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#58a6ff"/>
+    </marker>
+    <marker id="seq-ret" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#8b949e"/>
+    </marker>
+    <marker id="seq-err" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#f78166"/>
+    </marker>
+  </defs>
+
+  <!-- Lifeline headers -->
+  <rect x="20" y="10" width="110" height="36" rx="4" fill="#21262d" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="75" y="33" text-anchor="middle" fill="#58a6ff" font-size="11" font-weight="bold">:Auteur</text>
+
+  <rect x="185" y="10" width="120" height="36" rx="4" fill="#21262d" stroke="#30363d"/>
+  <text x="245" y="33" text-anchor="middle" fill="#e6edf3" font-size="11">ArticleController</text>
+
+  <rect x="370" y="10" width="115" height="36" rx="4" fill="#21262d" stroke="#30363d"/>
+  <text x="427" y="33" text-anchor="middle" fill="#e6edf3" font-size="11">ArticleService</text>
+
+  <rect x="545" y="10" width="125" height="36" rx="4" fill="#21262d" stroke="#30363d"/>
+  <text x="607" y="33" text-anchor="middle" fill="#e6edf3" font-size="11">FileUploadService</text>
+
+  <rect x="730" y="10" width="120" height="36" rx="4" fill="#21262d" stroke="#30363d"/>
+  <text x="790" y="33" text-anchor="middle" fill="#e6edf3" font-size="11">ArticleRepository</text>
+
+  <rect x="910" y="10" width="120" height="36" rx="4" fill="#21262d" stroke="#30363d"/>
+  <text x="970" y="33" text-anchor="middle" fill="#e6edf3" font-size="11">:Base de données</text>
+
+  <!-- Lifelines (vertical dashed) -->
+  <line x1="75"  y1="46" x2="75"  y2="620" stroke="#30363d" stroke-dasharray="5,3" stroke-width="1"/>
+  <line x1="245" y1="46" x2="245" y2="620" stroke="#30363d" stroke-dasharray="5,3" stroke-width="1"/>
+  <line x1="427" y1="46" x2="427" y2="620" stroke="#30363d" stroke-dasharray="5,3" stroke-width="1"/>
+  <line x1="607" y1="46" x2="607" y2="620" stroke="#30363d" stroke-dasharray="5,3" stroke-width="1"/>
+  <line x1="790" y1="46" x2="790" y2="620" stroke="#30363d" stroke-dasharray="5,3" stroke-width="1"/>
+  <line x1="970" y1="46" x2="970" y2="620" stroke="#30363d" stroke-dasharray="5,3" stroke-width="1"/>
+
+  <!-- Activation boxes -->
+  <rect x="69"  y="90" width="12" height="450" fill="#21262d" stroke="#58a6ff" stroke-width="1"/>
+  <rect x="239" y="100" width="12" height="430" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+  <rect x="421" y="160" width="12" height="280" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+  <rect x="601" y="220" width="12" height="80" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+  <rect x="784" y="340" width="12" height="120" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+  <rect x="964" y="360" width="12" height="80" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Message 1: GET /articles/new -->
+  <line x1="81" y1="100" x2="238" y2="100" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#seq-arr)"/>
+  <text x="145" y="96" fill="#e6edf3" font-size="9">GET /articles/new</text>
+
+  <!-- Return form -->
+  <line x1="239" y1="130" x2="82" y2="130" stroke="#8b949e" stroke-width="1" stroke-dasharray="5,2" marker-end="url(#seq-ret)"/>
+  <text x="120" y="126" fill="#8b949e" font-size="9">« articles/form »</text>
+
+  <!-- Message 2: POST /articles/save -->
+  <line x1="81" y1="160" x2="238" y2="160" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#seq-arr)"/>
+  <text x="100" y="156" fill="#e6edf3" font-size="9">POST /articles {titre, contenu, imageFile, categorieId, statut}</text>
+
+  <!-- Validation -->
+  <rect x="170" y="170" width="145" height="20" rx="3" fill="#1a1e2e" stroke="#58a6ff" stroke-width="0.8"/>
+  <text x="243" y="184" text-anchor="middle" fill="#8b949e" font-size="9">validation @Valid + BindingResult</text>
+
+  <!-- Call ArticleService.save -->
+  <line x1="251" y1="200" x2="420" y2="200" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#seq-arr)"/>
+  <text x="290" y="196" fill="#e6edf3" font-size="9">save(article, auteur, categorieId)</text>
+
+  <!-- getUserByEmail -->
+  <line x1="251" y1="220" x2="420" y2="220" stroke="#8b949e" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#seq-ret)"/>
+  <text x="290" y="216" fill="#8b949e" font-size="9">getUser(principal)</text>
+
+  <!-- FileUploadService.upload -->
+  <line x1="433" y1="240" x2="600" y2="240" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#seq-arr)"/>
+  <text x="488" y="236" fill="#e6edf3" font-size="9">uploadImage(imageFile)</text>
+
+  <!-- File I/O -->
+  <rect x="530" y="250" width="155" height="20" rx="3" fill="#1c2128" stroke="#30363d" stroke-width="0.8"/>
+  <text x="608" y="264" text-anchor="middle" fill="#8b949e" font-size="9">write to /uploads/images/</text>
+
+  <!-- Return filename -->
+  <line x1="601" y1="280" x2="434" y2="280" stroke="#8b949e" stroke-width="1" stroke-dasharray="5,2" marker-end="url(#seq-ret)"/>
+  <text x="485" y="276" fill="#8b949e" font-size="9">filename: String</text>
+
+  <!-- setImage, setSlug, setStatut -->
+  <rect x="360" y="295" width="145" height="35" rx="3" fill="#1c2128" stroke="#30363d" stroke-width="0.8"/>
+  <text x="432" y="308" text-anchor="middle" fill="#8b949e" font-size="9">article.setImage(filename)</text>
+  <text x="432" y="322" text-anchor="middle" fill="#8b949e" font-size="9">article.setSlug(), setStatut()</text>
+
+  <!-- articleService.save -->
+  <line x1="433" y1="340" x2="783" y2="340" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#seq-arr)"/>
+  <text x="565" y="336" fill="#e6edf3" font-size="9">articleService.save(article)</text>
+
+  <!-- SQL INSERT -->
+  <line x1="796" y1="360" x2="963" y2="360" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#seq-arr)"/>
+  <text x="840" y="356" fill="#e6edf3" font-size="9">INSERT INTO article</text>
+
+  <!-- Return id -->
+  <line x1="964" y1="390" x2="797" y2="390" stroke="#8b949e" stroke-width="1" stroke-dasharray="5,2" marker-end="url(#seq-ret)"/>
+  <text x="848" y="386" fill="#8b949e" font-size="9">article.id = Long</text>
+
+  <!-- Return article -->
+  <line x1="784" y1="420" x2="434" y2="420" stroke="#8b949e" stroke-width="1" stroke-dasharray="5,2" marker-end="url(#seq-ret)"/>
+  <text x="555" y="416" fill="#8b949e" font-size="9">Article (with id)</text>
+
+  <!-- Return saved -->
+  <line x1="421" y1="450" x2="252" y2="450" stroke="#8b949e" stroke-width="1" stroke-dasharray="5,2" marker-end="url(#seq-ret)"/>
+  <text x="310" y="446" fill="#8b949e" font-size="9">Article saved</text>
+
+  <!-- Flash + redirect -->
+  <rect x="170" y="465" width="155" height="18" rx="3" fill="#1a2e1a" stroke="#3fb950" stroke-width="0.8"/>
+  <text x="248" y="478" text-anchor="middle" fill="#3fb950" font-size="9">flash "Article publié avec succès !"</text>
+
+  <line x1="239" y1="490" x2="82" y2="490" stroke="#8b949e" stroke-width="1" stroke-dasharray="5,2" marker-end="url(#seq-ret)"/>
+  <text x="100" y="486" fill="#8b949e" font-size="9">redirect:/articles</text>
+
+  <!-- ALT block: errors -->
+  <rect x="155" y="505" width="660" height="70" rx="4" fill="none" stroke="#f78166" stroke-width="1" stroke-dasharray="6,3"/>
+  <rect x="155" y="505" width="80" height="18" rx="2" fill="#2a1e1e"/>
+  <text x="160" y="518" fill="#f78166" font-size="9">alt [erreur validation]</text>
+  <line x1="155" y1="523" x2="815" y2="523" stroke="#f78166" stroke-width="0.5" stroke-dasharray="4,2"/>
+  <line x1="239" y1="540" x2="82" y2="540" stroke="#f78166" stroke-width="1" stroke-dasharray="5,2" marker-end="url(#seq-err)"/>
+  <text x="90" y="536" fill="#f78166" font-size="9">retour articles/form avec erreurs</text>
+  <text x="160" y="568" fill="#8b949e" font-size="9">alt [IOException upload image]   → model.addAttribute("error", …)   → retour form</text>
+</svg>
+  </div>
+  
+  <!-- Paragraphe explicatif -->
+  <div style="background:#161b22; border-left:4px solid #d2a8ff; padding:1rem 1.5rem; margin-top:1.5rem; border-radius:6px;">
+    <h3 style="color:#d2a8ff; font-size:1rem; margin-bottom:0.8rem; font-family:'IBM Plex Mono',monospace;">Ce que ce diagramme illustre</h3>
+    <div style="color:#e6edf3; font-size:0.9rem; line-height:1.6;">
+      <p style="margin-bottom:0.5rem;"><strong style="color:#d2a8ff;">Flux complet de publication</strong> : Le processus en 6 étapes de la création d'un article, de la requête POST /articles à la redirection finale avec message de succès.</p>
+      <p style="margin-bottom:0.5rem;"><strong style="color:#d2a8ff;">Validation robuste</strong> : @Valid + BindingResult en premier lieu pour vérifier les contraintes métier avant tout traitement, garantissant l'intégrité des données.</p>
+      <p style="margin-bottom:0.5rem;"><strong style="color:#d2a8ff;">Gestion des fichiers</strong> : FileUploadService assure le nommage UUID et le stockage sécurisé dans /uploads/images/, avec validation MIME et taille pour éviter les attaques.</p>
+      <p style="margin-bottom:0.5rem;"><strong style="color:#d2a8ff;">Gestion d'erreur</strong> : Blocs alt pour gérer les erreurs de validation et IOException upload, avec retour au formulaire et messages explicites.</p>
+      <p style="margin-bottom:0;"><strong style="color:#d2a8ff;">Pattern Post-Redirect-Get</strong> : Flash Attributes pour transmettre le message de succès après redirection, évitant la double soumission du formulaire.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ TAB 4 – ARCHITECTURE ═══════════════════ -->
+<div id="tab-composants" class="tab">
+  <div class="tab-title">Architecture en Couches — Composants &amp; Dépendances</div>
+  <div class="diagram-wrap">
+<svg viewBox="0 0 1020 680" xmlns="http://www.w3.org/2000/svg" width="100%" style="min-width:780px">
+  <defs>
+    <marker id="dep" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0,9 3,0 6" fill="#8b949e"/>
+    </marker>
+    <marker id="dep-b" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0,9 3,0 6" fill="#58a6ff"/>
+    </marker>
+  </defs>
+
+  <!-- Layer 1: Présentation -->
+  <rect x="30" y="20" width="960" height="135" rx="8" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="42" y="40" fill="#58a6ff" font-size="11" font-family="'IBM Plex Mono',monospace" font-weight="bold">① PRÉSENTATION — Controllers (Spring MVC)</text>
+
+  <!-- Controller boxes -->
+  <rect x="45" y="50" width="140" height="85" rx="5" fill="#1a1e2e" stroke="#58a6ff"/>
+  <text x="115" y="68" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="bold">AuthController</text>
+  <text x="115" y="84" text-anchor="middle" fill="#8b949e" font-size="8">/login, /register</text>
+  <text x="115" y="96" text-anchor="middle" fill="#8b949e" font-size="8">/about, /contact</text>
+  <text x="115" y="108" text-anchor="middle" fill="#8b949e" font-size="8">/conditions, /403</text>
+
+  <rect x="210" y="50" width="150" height="85" rx="5" fill="#1a1e2e" stroke="#58a6ff"/>
+  <text x="285" y="68" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="bold">ArticleController</text>
+  <text x="285" y="84" text-anchor="middle" fill="#8b949e" font-size="8">/articles/**</text>
+  <text x="285" y="96" text-anchor="middle" fill="#8b949e" font-size="8">CRUD + like + comment</text>
+  <text x="285" y="108" text-anchor="middle" fill="#8b949e" font-size="8">devenir-auteur</text>
+
+  <rect x="380" y="50" width="155" height="85" rx="5" fill="#1a1e2e" stroke="#58a6ff"/>
+  <text x="458" y="68" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="bold">CommentaireController</text>
+  <text x="458" y="84" text-anchor="middle" fill="#8b949e" font-size="8">/commentaires/**</text>
+  <text x="458" y="96" text-anchor="middle" fill="#8b949e" font-size="8">like, répondre</text>
+
+  <rect x="555" y="50" width="140" height="85" rx="5" fill="#1a1e2e" stroke="#58a6ff"/>
+  <text x="625" y="68" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="bold">AdminController</text>
+  <text x="625" y="84" text-anchor="middle" fill="#8b949e" font-size="8">/admin/**</text>
+  <text x="625" y="96" text-anchor="middle" fill="#8b949e" font-size="8">users, catégories</text>
+  <text x="625" y="108" text-anchor="middle" fill="#8b949e" font-size="8">articles, dashboard</text>
+
+  <rect x="715" y="50" width="140" height="85" rx="5" fill="#1a1e2e" stroke="#58a6ff"/>
+  <text x="785" y="68" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="bold">HomeController</text>
+  <text x="785" y="84" text-anchor="middle" fill="#8b949e" font-size="8">/, /auteur/{id}</text>
+  <text x="785" y="96" text-anchor="middle" fill="#8b949e" font-size="8">recommandations</text>
+
+  <rect x="870" y="50" width="100" height="85" rx="5" fill="#162020" stroke="#3fb950"/>
+  <text x="920" y="68" text-anchor="middle" fill="#3fb950" font-size="10" font-weight="bold">Security</text>
+  <text x="920" y="84" text-anchor="middle" fill="#8b949e" font-size="8">SecurityConfig</text>
+  <text x="920" y="96" text-anchor="middle" fill="#8b949e" font-size="8">UserDetailsServiceImpl</text>
+  <text x="920" y="108" text-anchor="middle" fill="#8b949e" font-size="8">BCrypt + Session</text>
+
+  <rect x="45" y="360" width="130" height="50" rx="5" fill="#1e1e30" stroke="#d2a8ff"/>
+  <text x="110" y="378" text-anchor="middle" fill="#d2a8ff" font-size="10" font-weight="bold">GlobalModelAdvice</text>
+  <text x="110" y="393" text-anchor="middle" fill="#8b949e" font-size="8">categories globales</text>
+  <text x="110" y="405" text-anchor="middle" fill="#8b949e" font-size="8">user connecté</text>
+
+  <rect x="195" y="360" width="130" height="50" rx="5" fill="#1e1e30" stroke="#d2a8ff"/>
+  <text x="260" y="378" text-anchor="middle" fill="#d2a8ff" font-size="10" font-weight="bold">DataInitializer</text>
+  <text x="260" y="393" text-anchor="middle" fill="#8b949e" font-size="8">données initiales</text>
+  <text x="260" y="405" text-anchor="middle" fill="#8b949e" font-size="8">comptes test</text>
+
+  <!-- Layer 2: Service -->
+  <rect x="30" y="180" width="750" height="130" rx="8" fill="#0d1117" stroke="#d2a8ff" stroke-width="1.5"/>
+  <text x="42" y="200" fill="#d2a8ff" font-size="11" font-family="'IBM Plex Mono',monospace" font-weight="bold">② SERVICE — Logique Métier</text>
+
+  <rect x="45" y="210" width="130" height="80" rx="5" fill="#1e1e30" stroke="#d2a8ff"/>
+  <text x="110" y="228" text-anchor="middle" fill="#d2a8ff" font-size="10" font-weight="bold">ArticleService</text>
+  <text x="110" y="243" text-anchor="middle" fill="#8b949e" font-size="8">CRUD, paginated</text>
+  <text x="110" y="255" text-anchor="middle" fill="#8b949e" font-size="8">search, slug</text>
+  <text x="110" y="267" text-anchor="middle" fill="#8b949e" font-size="8">recommendations</text>
+  <text x="110" y="279" text-anchor="middle" fill="#8b949e" font-size="8">peutEditer/Supprimer</text>
+
+  <rect x="195" y="210" width="130" height="80" rx="5" fill="#1e1e30" stroke="#d2a8ff"/>
+  <text x="260" y="228" text-anchor="middle" fill="#d2a8ff" font-size="10" font-weight="bold">CommentaireService</text>
+  <text x="260" y="243" text-anchor="middle" fill="#8b949e" font-size="8">save, delete</text>
+  <text x="260" y="255" text-anchor="middle" fill="#8b949e" font-size="8">paginated</text>
+  <text x="260" y="267" text-anchor="middle" fill="#8b949e" font-size="8">toggleLike</text>
+
+  <rect x="345" y="210" width="130" height="80" rx="5" fill="#1e1e30" stroke="#d2a8ff"/>
+  <text x="410" y="228" text-anchor="middle" fill="#d2a8ff" font-size="10" font-weight="bold">LikeService</text>
+  <text x="410" y="243" text-anchor="middle" fill="#8b949e" font-size="8">toggleLike</text>
+  <text x="410" y="255" text-anchor="middle" fill="#8b949e" font-size="8">hasLiked</text>
+
+  <rect x="495" y="210" width="130" height="80" rx="5" fill="#1e1e30" stroke="#d2a8ff"/>
+  <text x="560" y="228" text-anchor="middle" fill="#d2a8ff" font-size="10" font-weight="bold">UserService</text>
+  <text x="560" y="243" text-anchor="middle" fill="#8b949e" font-size="8">inscrire (BCrypt)</text>
+  <text x="560" y="255" text-anchor="middle" fill="#8b949e" font-size="8">changerRole</text>
+  <text x="560" y="267" text-anchor="middle" fill="#8b949e" font-size="8">delete, getAll</text>
+
+  <rect x="645" y="210" width="120" height="80" rx="5" fill="#1e1e30" stroke="#d2a8ff"/>
+  <text x="705" y="228" text-anchor="middle" fill="#d2a8ff" font-size="10" font-weight="bold">FileUploadService</text>
+  <text x="705" y="243" text-anchor="middle" fill="#8b949e" font-size="8">uploadImage()</text>
+  <text x="705" y="255" text-anchor="middle" fill="#8b949e" font-size="8">UUID naming</text>
+  <text x="705" y="267" text-anchor="middle" fill="#8b949e" font-size="8">/uploads/images/</text>
+
+  <!-- Layer 3: Repository -->
+  <rect x="30" y="335" width="750" height="130" rx="8" fill="#0d1117" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="42" y="355" fill="#3fb950" font-size="11" font-family="'IBM Plex Mono',monospace" font-weight="bold">③ REPOSITORY — Spring Data JPA</text>
+
+  <rect x="45" y="365" width="120" height="80" rx="5" fill="#162512" stroke="#3fb950"/>
+  <text x="105" y="383" text-anchor="middle" fill="#3fb950" font-size="10">ArticleRepository</text>
+  <text x="105" y="397" text-anchor="middle" fill="#8b949e" font-size="8">findByAuteur</text>
+  <text x="105" y="409" text-anchor="middle" fill="#8b949e" font-size="8">findByCategorie</text>
+  <text x="105" y="421" text-anchor="middle" fill="#8b949e" font-size="8">search(q)</text>
+  <text x="105" y="433" text-anchor="middle" fill="#8b949e" font-size="8">findBySlug</text>
+
+  <rect x="185" y="365" width="120" height="80" rx="5" fill="#162512" stroke="#3fb950"/>
+  <text x="245" y="383" text-anchor="middle" fill="#3fb950" font-size="10">CommentaireRepository</text>
+  <text x="245" y="397" text-anchor="middle" fill="#8b949e" font-size="8">findByArticle</text>
+  <text x="245" y="409" text-anchor="middle" fill="#8b949e" font-size="8">countByArticle</text>
+
+  <rect x="325" y="365" width="110" height="80" rx="5" fill="#162512" stroke="#3fb950"/>
+  <text x="380" y="383" text-anchor="middle" fill="#3fb950" font-size="10">UserRepository</text>
+  <text x="380" y="397" text-anchor="middle" fill="#8b949e" font-size="8">findByEmail</text>
+  <text x="380" y="409" text-anchor="middle" fill="#8b949e" font-size="8">findByEmailWithLikes</text>
+
+  <rect x="455" y="365" width="110" height="80" rx="5" fill="#162512" stroke="#3fb950"/>
+  <text x="510" y="383" text-anchor="middle" fill="#3fb950" font-size="10">CategorieRepository</text>
+  <text x="510" y="397" text-anchor="middle" fill="#8b949e" font-size="8">findAll</text>
+  <text x="510" y="409" text-anchor="middle" fill="#8b949e" font-size="8">save, deleteById</text>
+
+  <rect x="585" y="365" width="100" height="80" rx="5" fill="#162512" stroke="#3fb950"/>
+  <text x="635" y="383" text-anchor="middle" fill="#3fb950" font-size="10">LikeRepository</text>
+  <text x="635" y="397" text-anchor="middle" fill="#8b949e" font-size="8">findByUserAndArticle</text>
+  <text x="635" y="409" text-anchor="middle" fill="#8b949e" font-size="8">count</text>
+
+  <rect x="705" y="365" width="65" height="80" rx="5" fill="#162512" stroke="#3fb950"/>
+  <text x="738" y="383" text-anchor="middle" fill="#3fb950" font-size="9">LikeCommentaireRepo</text>
+  <text x="738" y="397" text-anchor="middle" fill="#8b949e" font-size="8">find</text>
+
+  <!-- Layer 4: Model / DB -->
+  <rect x="30" y="490" width="750" height="80" rx="8" fill="#0d1117" stroke="#f78166" stroke-width="1.5"/>
+  <text x="42" y="510" fill="#f78166" font-size="11" font-family="'IBM Plex Mono',monospace" font-weight="bold">④ MODÈLE — JPA Entities + PostgreSQL</text>
+  <text x="290" y="540" fill="#e6edf3" font-size="10">User  ·  Article  ·  Categorie  ·  Commentaire  ·  Like  ·  LikeCommentaire</text>
+  <text x="290" y="557" fill="#8b949e" font-size="9">Enums: Role {ADMIN, AUTEUR, LECTEUR}  ·  ArticleStatut {PUBLIE, BROUILLON}</text>
+
+  <!-- External: Thymeleaf + Docker -->
+  <rect x="800" y="180" width="200" height="115" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <text x="810" y="200" fill="#8b949e" font-size="11" font-family="'IBM Plex Mono',monospace">⑤ VUE — Thymeleaf</text>
+  <text x="810" y="218" fill="#8b949e" font-size="9">templates/articles/*.html</text>
+  <text x="810" y="231" fill="#8b949e" font-size="9">templates/admin/*.html</text>
+  <text x="810" y="244" fill="#8b949e" font-size="9">templates/public/*.html</text>
+  <text x="810" y="257" fill="#8b949e" font-size="9">Bootstrap 5 + CSS custom</text>
+  <text x="810" y="270" fill="#8b949e" font-size="9">GlobalModelAdvice (categories)</text>
+
+  <rect x="800" y="315" width="200" height="90" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <text x="810" y="335" fill="#8b949e" font-size="11" font-family="'IBM Plex Mono',monospace">⑥ INFRA — Docker</text>
+  <text x="810" y="353" fill="#8b949e" font-size="9">docker-compose.yml</text>
+  <text x="810" y="366" fill="#8b949e" font-size="9">app: Spring Boot JAR</text>
+  <text x="810" y="379" fill="#8b949e" font-size="9">db: MySQL 8</text>
+  <text x="810" y="392" fill="#8b949e" font-size="9">volume: /uploads/images</text>
+
+  <!-- Arrows layer→layer -->
+  <line x1="400" y1="155" x2="400" y2="180" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dep)"/>
+  <line x1="400" y1="310" x2="400" y2="335" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dep)"/>
+  <line x1="400" y1="465" x2="400" y2="490" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dep)"/>
+
+  <!-- Controller → Thymeleaf -->
+  <line x1="790" y1="92" x2="900" y2="92" stroke="#3fb950" stroke-width="1" stroke-dasharray="4,2"/>
+  <line x1="900" y1="92" x2="900" y2="180" stroke="#3fb950" stroke-width="1" stroke-dasharray="4,2" marker-end="url(#dep)"/>
+  <text x="820" y="86" fill="#3fb950" font-size="8">render</text>
+
+  <!-- Service → Thymeleaf note -->
+  <line x1="780" y1="250" x2="800" y2="250" stroke="#30363d" stroke-width="1" stroke-dasharray="4,2"/>
+</svg>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-line" style="background:#58a6ff"></div> Couche Présentation (Controllers)</div>
+    <div class="legend-item"><div class="legend-line" style="background:#d2a8ff"></div> Couche Service (Logique métier)</div>
+    <div class="legend-item"><div class="legend-line" style="background:#3fb950"></div> Couche Repository (JPA)</div>
+    <div class="legend-item"><div class="legend-line" style="background:#f78166"></div> Couche Modèle (Entités)</div>
+  </div>
+  
+  <!-- Paragraphe explicatif -->
+  <div style="background:#161b22; border-left:4px solid #f78166; padding:1rem 1.5rem; margin-top:1.5rem; border-radius:6px;">
+    <h3 style="color:#f78166; font-size:1rem; margin-bottom:0.8rem; font-family:'IBM Plex Mono',monospace;">Ce que ce diagramme illustre</h3>
+    <div style="color:#e6edf3; font-size:0.9rem; line-height:1.6;">
+      <p style="margin-bottom:0.5rem;"><strong style="color:#f78166;">Architecture MVC en 4 couches</strong> : Présentation (Controllers Spring MVC), Service (logique métier), Repository (Spring Data JPA), Modèle (entités JPA) avec séparation claire des responsabilités.</p>
+      <p style="margin-bottom:0.5rem;"><strong style="color:#f78166;">Composants transversaux</strong> : GlobalModelAdvice injecte automatiquement les catégories dans tous les templates, DataInitializer crée les données de test au démarrage pour faciliter le développement.</p>
+      <p style="margin-bottom:0.5rem;"><strong style="color:#f78166;">Séparation des vues</strong> : Templates Thymeleaf organisés par fonctionnalités (articles/, admin/, public/) avec Bootstrap 5 et CSS custom pour une UI responsive.</p>
+      <p style="margin-bottom:0.5rem;"><strong style="color:#f78166;">Infrastructure Docker</strong> : Conteneur Spring Boot JAR + conteneur MySQL 8, volume partagé /uploads/images pour la persistance des fichiers uploadés.</p>
+      <p style="margin-bottom:0;"><strong style="color:#f78166;">Sécurité intégrée</strong> : Spring Security avec BCrypt + Session, UserDetailsServiceImpl pour l'authentification, et configuration fine des accès par rôle.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

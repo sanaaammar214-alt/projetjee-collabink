@@ -95,7 +95,7 @@
                           th:classappend="'role-' + ${u.role}"
                           th:text="${u.role}">ROLE</span>
                 </td>
-                <td style="color:var(--muted);" th:text="${u.articles.size()}">0</td>
+                <td style="color:var(--muted);" th:text="${articleCounts.get(u.id)}">0</td>
                 <td>
                     <form th:action="@{/admin/users/{id}/role(id=${u.id})}" method="post" style="display:flex;gap:0.4rem;align-items:center;">
                         <select name="role" class="role-select">

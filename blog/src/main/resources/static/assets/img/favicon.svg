@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Background circle -->
+  <circle cx="16" cy="16" r="15" fill="#c9a84c" stroke="#111" stroke-width="1"/>
+  
+  <!-- Pen/Ink nib symbol -->
+  <path d="M8 12 L12 8 L20 16 L16 20 Z" fill="#111"/>
+  <path d="M12 8 L14 6 L18 10 L16 12 Z" fill="#c9a84c"/>
+  
+  <!-- Collaboration dots -->
+  <circle cx="10" cy="22" r="2" fill="#111"/>
+  <circle cx="16" cy="24" r="2" fill="#111"/>
+  <circle cx="22" cy="22" r="2" fill="#111"/>
+  
+  <!-- Connection lines -->
+  <path d="M10 22 L16 24 L22 22" stroke="#111" stroke-width="1" fill="none"/>
+  
+  <!-- Text "CI" for CollabInk -->
+  <text x="16" y="14" font-family="Arial, sans-serif" font-size="8" font-weight="bold" text-anchor="middle" fill="#c9a84c">CI</text>
+</svg>

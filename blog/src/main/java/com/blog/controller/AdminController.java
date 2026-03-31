@@ -53,7 +53,14 @@ public class AdminController {
     // ─── UTILISATEURS ───────────────────────────────────────────────────────
     @GetMapping("/users")
     public String users(Model model) {
-        model.addAttribute("users", userService.getAll());
+        List<User> users = userService.getAll();
+        // Pré-charger les comptes d'articles pour éviter LazyInitializationException
+        java.util.Map<Long, Long> articleCounts = new java.util.HashMap<>();
+        for (User user : users) {
+            articleCounts.put(user.getId(), userRepository.countArticlesByUserId(user.getId()));
+        }
+        model.addAttribute("users", users);
+        model.addAttribute("articleCounts", articleCounts);
         model.addAttribute("roles", Role.values());
         return "admin/users";
     }
@@ -89,7 +96,14 @@ public class AdminController {
     // ─── CATÉGORIES ─────────────────────────────────────────────────────────
     @GetMapping("/categories")
     public String categories(Model model) {
-        model.addAttribute("categories", categorieRepository.findAll());
+        List<Categorie> categories = categorieRepository.findAll();
+        // Pré-charger les comptes d'articles pour éviter LazyInitializationException
+        java.util.Map<Long, Long> articleCounts = new java.util.HashMap<>();
+        for (Categorie categorie : categories) {
+            articleCounts.put(categorie.getId(), categorieRepository.countArticlesByCategorieId(categorie.getId()));
+        }
+        model.addAttribute("categories", categories);
+        model.addAttribute("articleCounts", articleCounts);
         model.addAttribute("nouvelleCategorie", new Categorie());
         return "admin/categories";
     }

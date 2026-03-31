@@ -97,7 +97,7 @@
                 <tr th:each="cat : ${categories}">
                     <td style="color:var(--muted);font-family:var(--mono);font-size:0.7rem;" th:text="${cat.id}">1</td>
                     <td><span class="cat-badge" th:text="${cat.nom}">Catégorie</span></td>
-                    <td style="color:var(--muted);font-size:0.75rem;" th:text="${cat.articles.size()} + ' articles'">0 articles</td>
+                    <td style="color:var(--muted);font-size:0.75rem;" th:text="${articleCounts.get(cat.id)} + ' articles'">0 articles</td>
                     <td style="text-align:right;">
                         <form th:action="@{/admin/categories/{id}/delete(id=${cat.id})}" method="post"
                               onsubmit="return confirm('Supprimer cette catégorie ?')">

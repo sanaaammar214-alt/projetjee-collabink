@@ -1,3 +1,4 @@
+
 -- ============================================================
 -- CollabInk — Script d'initialisation de la base de données
 -- MySQL 8.0+
